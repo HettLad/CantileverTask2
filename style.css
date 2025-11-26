@@ -1,0 +1,281 @@
+@ -0,0 +1,280 @@
+/* CSS Variables for Theming */
+:root {
+    --bg-color: #f4f7f9;
+    --text-color: #333;
+    --container-bg: #ffffff;
+    --input-bg: #eef2f5;
+    --primary-color: #3498db;
+    --secondary-color: #2ecc71;
+    --danger-color: #e74c3c;
+    --priority-high: #e74c3c;
+    --priority-medium: #f39c12;
+    --priority-low: #3498db;
+    --border-color: #e0e0e0;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.dark-mode {
+    --bg-color: #1a1a2e;
+    --text-color: #e0e0e0;
+    --container-bg: #16213e;
+    --input-bg: #2c3e50;
+    --border-color: #444;
+}
+
+/* General Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s, color 0.3s;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 600px;
+    background-color: var(--container-bg);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    padding: 2rem;
+    transition: background-color 0.3s;
+}
+
+button {
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    border: none;
+    border-radius: 6px;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.header h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.theme-toggle-btn {
+    background: none;
+    color: var(--text-color);
+    font-size: 1.5rem;
+    padding: 5px;
+}
+
+/* Add Task Form */
+.add-task-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.add-task-form input[type="text"] {
+    flex-grow: 1;
+    min-width: 200px;
+}
+
+.add-task-form input, .add-task-form select {
+    padding: 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background-color: var(--input-bg);
+    color: var(--text-color);
+    font-size: 1rem;
+}
+
+.task-options {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.add-btn {
+    background-color: var(--primary-color);
+    color: white;
+    font-weight: 500;
+    padding: 0.75rem 1.5rem;
+}
+
+/* Filters */
+.filters {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.filter-btn {
+    background-color: var(--input-bg);
+    color: var(--text-color);
+    padding: 0.5rem 1rem;
+}
+
+.filter-btn.active {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* Task List */
+.task-list {
+    list-style: none;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    padding: 1rem;
+    background-color: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    margin-bottom: 0.75rem;
+    transition: background-color 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.task-item.priority-high { border-left: 5px solid var(--priority-high); }
+.task-item.priority-medium { border-left: 5px solid var(--priority-medium); }
+.task-item.priority-low { border-left: 5px solid var(--priority-low); }
+
+
+.task-item.completed .task-text-container {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+.task-item.completed .complete-checkbox {
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+}
+
+.complete-checkbox {
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    border: 2px solid var(--border-color);
+    border-radius: 50%;
+    cursor: pointer;
+    margin-right: 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.complete-checkbox i {
+    color: white;
+    font-size: 0.8rem;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+.task-item.completed .complete-checkbox i {
+    opacity: 1;
+}
+
+.task-text-container {
+    flex-grow: 1;
+}
+
+.task-text-container .task-text {
+    display: block;
+    cursor: pointer;
+}
+
+.task-text-container .due-date {
+    font-size: 0.8rem;
+    color: #888;
+    margin-top: 4px;
+}
+
+.task-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.task-actions button {
+    background: none;
+    color: var(--text-color);
+    font-size: 1.1rem;
+    padding: 5px;
+}
+
+.task-actions .delete-btn:hover {
+    color: var(--danger-color);
+}
+.task-actions .edit-btn:hover {
+    color: var(--primary-color);
+}
+
+/* Editing State */
+.task-item .edit-input {
+    width: 100%;
+    padding: 0.5rem;
+    font-size: 1rem;
+    border: 1px solid var(--primary-color);
+    border-radius: 4px;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.9rem;
+    color: #888;
+}
+
+/* Responsive Design */
+@media (max-width: 640px) {
+    body {
+        padding: 10px;
+    }
+    .app-container {
+        padding: 1.5rem;
+    }
+    .add-task-form {
+        flex-direction: column;
+    }
+    .task-options {
+        width: 100%;
+    }
+    .task-options select, .task-options input {
+        flex-grow: 1;
+    }
+    .add-btn {
+        width: 100%;
+    }
+    .filters {
+        justify-content: space-around;
+    }
+    .header h1 {
+        font-size: 1.5rem;
+    }
+}
